@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BAJET - Personal finance management for students and young adults. Manage your money. Understand your spending." />
+  <title>BAJET — Manage Your Money. Understand Your Spending.</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <!-- Grunge display type: Oswald (condensed) for headings, system stack for data -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Grain / noise overlay: pure CSS, sits above the background but below interaction -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Mobile top bar -->
+  <header class="mobile-header">
+    <button class="icon-button" id="sidebar-toggle" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <span class="mobile-logo">BAJET</span>
+    <span class="mobile-tagline">v1.0</span>
+  </header>
+
+  <!-- Sidebar backdrop (mobile) -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+
+    <!-- Sidebar navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">B</span>
+        <div>
+          <h1 class="brand-name">BAJET</h1>
+          <p class="brand-tagline">Manage Your Money. Understand Your Spending.</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="transactions">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <span>Transactions</span>
+        </button>
+        <button class="nav-item" data-page="budgets">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Budgets</span>
+        </button>
+        <button class="nav-item" data-page="savings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c1 0 3 1 3 3s-2 3-3 3v3h-3l-1-2h-4l-1 2H7v-4c-2-1.5-4-4-4-7a7 7 0 0 1 13-4"/><circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Savings Goals</span>
+        </button>
+        <button class="nav-item" data-page="recurring">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          <span>Recurring Expenses</span>
+        </button>
+        <button class="nav-item" data-page="insights">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg>
+          <span>Financial Insights</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-version">BAJET v1.0</p>
+        <p class="sidebar-currency">Currency: MYR (RM)</p>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content" id="main-content">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="page-dashboard" data-page-title="Dashboard">
+        <header class="page-header">
+          <div>
+            <h2 class="page-title">Dashboard</h2>
+            <p class="page-subtitle">Your financial snapshot</p>
+          </div>
+        </header>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon income-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Total Income</p>
+              <p class="stat-value" id="stat-total-income">RM 0.00</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon expense-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Total Expenses</p>
+              <p class="stat-value" id="stat-total-expenses">RM 0.00</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon balance-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Total Balance</p>
+              <p class="stat-value" id="stat-total-balance">RM 0.00</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon budget-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Monthly Budget</p>
+              <p class="stat-value" id="stat-monthly-budget">Not set</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <h3 class="card-title">Recent Transactions</h3>
+            <div id="dashboard-recent-transactions" class="table-wrap"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Income vs Expenses</h3>
+            <div class="chart-box">
+              <canvas id="dashboard-income-expense-chart"></canvas>
+              <div id="chart-ie-fallback" class="empty-state hidden"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Monthly Spending</h3>
+            <div class="chart-box">
+              <canvas id="dashboard-spending-chart"></canvas>
+              <div id="chart-spend-fallback" class="empty-state hidden"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Expense Breakdown</h3>
+            <div class="chart-box">
+              <canvas id="dashboard-category-chart"></canvas>
+              <div id="chart-cat-fallback" class="empty-state hidden"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Savings Goals Overview</h3>
+            <div id="dashboard-goals-overview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS PAGE -->
+      <section class="page" id="page-transactions" data-page-title="Transactions">
+        <header class="page-header">
+          <div>
+            <h2 class="page-title">Transactions</h2>
+            <p class="page-subtitle">Track every ringgit coming in and going out</p>
+          </div>
+        </header>
+
+        <!-- Add / Edit form -->
+        <div class="card">
+          <h3 class="card-title" id="tx-form-title">Add Transaction</h3>
+          <form id="transaction-form" novalidate>
+            <input type="hidden" id="tx-edit-id" />
+
+            <div class="type-toggle" role="group" aria-label="Transaction type">
+              <button type="button" class="type-button active" id="type-expense" data-type="expense">Expense</button>
+              <button type="button" class="type-button" id="type-income" data-type="income">Income</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="tx-description">Description *</label>
+                <input type="text" id="tx-description" placeholder="e.g. Lunch at cafeteria" maxlength="100" />
+              </div>
+              <div class="form-field">
+                <label for="tx-amount">Amount (RM) *</label>
+                <input type="number" id="tx-amount" placeholder="0.00" step="0.01" min="0.01" />
+              </div>
+              <div class="form-field">
+                <label for="tx-category">Category *</label>
+                <select id="tx-category"></select>
+              </div>
+              <div class="form-field">
+                <label for="tx-date">Date *</label>
+                <input type="date" id="tx-date" />
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="tx-notes">Notes (optional)</label>
+                <input type="text" id="tx-notes" placeholder="Any extra details" maxlength="200" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="tx-submit">Add Transaction</button>
+              <button type="button" class="btn btn-ghost hidden" id="tx-cancel-edit">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- List + filters -->
+        <div class="card">
+          <h3 class="card-title">All Transactions</h3>
+          <div class="filter-row">
+            <input type="search" id="filter-search" placeholder="Search description or notes..." aria-label="Search transactions" />
+            <select id="filter-type" aria-label="Filter by type">
+              <option value="">All types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="filter-category" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+            <input type="date" id="filter-date-from" aria-label="From date" />
+            <input type="date" id="filter-date-to" aria-label="To date" />
+            <button type="button" class="btn btn-ghost" id="filter-clear">Clear</button>
+          </div>
+          <div id="transaction-list" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- BUDGETS PAGE -->
+      <section class="page" id="page-budgets" data-page-title="Budgets">
+        <header class="page-header">
+          <div>
+            <h2 class="page-title">Budgets</h2>
+            <p class="page-subtitle">Set limits and stay on track</p>
+          </div>
+        </header>
+
+        <!-- Month selector -->
+        <div class="card">
+          <div class="month-row">
+            <button class="btn btn-ghost" id="budget-prev-month" aria-label="Previous month">‹</button>
+            <h3 class="month-label" id="budget-month-label">December 2026</h3>
+            <button class="btn btn-ghost" id="budget-next-month" aria-label="Next month">›</button>
+          </div>
+        </div>
+
+        <!-- Overall monthly budget -->
+        <div class="card">
+          <h3 class="card-title">Monthly Budget</h3>
+          <form id="monthly-budget-form" class="inline-form" novalidate>
+            <div class="form-field">
+              <label for="budget-monthly-limit">Overall limit per month (RM)</label>
+              <input type="number" id="budget-monthly-limit" placeholder="e.g. 800.00" step="0.01" min="0.01" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Budget</button>
+            <button type="button" class="btn btn-ghost hidden" id="budget-monthly-delete">Remove</button>
+          </form>
+          <div id="monthly-budget-progress"></div>
+        </div>
+
+        <!-- Category budgets -->
+        <div class="card">
+          <h3 class="card-title">Category Budgets</h3>
+          <form id="category-budget-form" class="inline-form" novalidate>
+            <div class="form-field">
+              <label for="budget-category">Category</label>
+              <select id="budget-category"></select>
+            </div>
+            <div class="form-field">
+              <label for="budget-category-limit">Limit (RM)</label>
+              <input type="number" id="budget-category-limit" placeholder="e.g. 150.00" step="0.01" min="0.01" />
+            </div>
+            <button type="submit" class="btn btn-primary">Set Budget</button>
+          </form>
+          <div id="category-budget-list"></div>
+        </div>
+      </section>
+
+      <!-- SAVINGS GOALS PAGE -->
+      <section class="page" id="page-savings" data-page-title="Savings Goals">
+        <header class="page-header">
+          <div>
+            <h2 class="page-title">Savings Goals</h2>
+            <p class="page-subtitle">Save for what matters to you</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <h3 class="card-title" id="goal-form-title">Create Savings Goal</h3>
+          <form id="goal-form" novalidate>
+            <input type="hidden" id="goal-edit-id" />
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="goal-name">Goal name *</label>
+                <input type="text" id="goal-name" placeholder="e.g. New laptop" maxlength="60" />
+              </div>
+              <div class="form-field">
+                <label for="goal-target">Target amount (RM) *</label>
+                <input type="number" id="goal-target" placeholder="e.g. 2500.00" step="0.01" min="0.01" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="goal-submit">Create Goal</button>
+              <button type="button" class="btn btn-ghost hidden" id="goal-cancel-edit">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="goal-list"></div>
+      </section>
+
+      <!-- RECURRING EXPENSES PAGE -->
+      <section class="page" id="page-recurring" data-page-title="Recurring Expenses">
+        <header class="page-header">
+          <div>
+            <h2 class="page-title">Recurring Expenses</h2>
+            <p class="page-subtitle">Never miss a regular payment</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <h3 class="card-title" id="recur-form-title">Add Recurring Expense</h3>
+          <form id="recurring-form" novalidate>
+            <input type="hidden" id="recur-edit-id" />
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="recur-description">Description *</label>
+                <input type="text" id="recur-description" placeholder="e.g. Phone bill" maxlength="100" />
+              </div>
+              <div class="form-field">
+                <label for="recur-amount">Amount (RM) *</label>
+                <input type="number" id="recur-amount" placeholder="0.00" step="0.01" min="0.01" />
+              </div>
+              <div class="form-field">
+                <label for="recur-category">Category *</label>
+                <select id="recur-category"></select>
+              </div>
+              <div class="form-field">
+                <label for="recur-frequency">Frequency *</label>
+                <select id="recur-frequency">
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="recur-next-date">Next due date *</label>
+                <input type="date" id="recur-next-date" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="recur-submit">Add Schedule</button>
+              <button type="button" class="btn btn-ghost hidden" id="recur-cancel-edit">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="recurring-list"></div>
+      </section>
+
+      <!-- FINANCIAL INSIGHTS PAGE -->
+      <section class="page" id="page-insights" data-page-title="Financial Insights">
+        <header class="page-header">
+          <div>
+            <h2 class="page-title">Financial Insights</h2>
+            <p class="page-subtitle">Understand your spending patterns</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="month-row">
+            <button class="btn btn-ghost" id="insights-prev-month" aria-label="Previous month">‹</button>
+            <h3 class="month-label" id="insights-month-label">December 2026</h3>
+            <button class="btn btn-ghost" id="insights-next-month" aria-label="Next month">›</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="insights-stats">
+          <div class="stat-card">
+            <div class="stat-icon income-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Income This Month</p>
+              <p class="stat-value" id="insights-income">RM 0.00</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon expense-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Expenses This Month</p>
+              <p class="stat-value" id="insights-expenses">RM 0.00</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon balance-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg>
+            </div>
+            <div class="stat-info">
+              <p class="stat-label">Avg Daily Expense</p>
+              <p class="stat-value" id="insights-avg-daily">RM 0.00</p>
+            </div>
+            <p class="stat-hint" id="insights-avg-daily-hint"></p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <h3 class="card-title">Highest Spending Category</h3>
+            <div id="insights-top-category"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Compared to Previous Month</h3>
+            <div id="insights-comparison"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Savings Progress</h3>
+            <div id="insights-savings"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Observations</h3>
+            <div id="insights-observations"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section class="page" id="page-settings" data-page-title="Settings">
+        <header class="page-header">
+          <div>
+            <h2 class="page-title">Settings</h2>
+            <p class="page-subtitle">Backup, restore and manage your data</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <h3 class="card-title">Application Info</h3>
+          <div class="settings-info">
+            <div class="settings-info-row"><span>Application</span><strong>BAJET v1.0</strong></div>
+            <div class="settings-info-row"><span>Description</span><strong>Personal Finance Management</strong></div>
+            <div class="settings-info-row"><span>Currency</span><strong>Malaysian Ringgit (MYR / RM)</strong></div>
+            <div class="settings-info-row"><span>Data storage</span><strong>This browser only (LocalStorage)</strong></div>
+          </div>
+          <p class="settings-note">All your data is stored locally in this browser using LocalStorage. Nothing is uploaded to any server. Clearing your browser data or using a different browser will show a fresh, empty app — use the JSON backup below to keep your data safe.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Export</h3>
+          <p class="settings-note">Download your transactions as a CSV file for spreadsheets, or save a complete JSON backup of everything (transactions, budgets, savings goals and recurring schedules).</p>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="export-csv">Export Transactions (CSV)</button>
+            <button class="btn btn-ghost" id="export-json">Download JSON Backup</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Restore Backup</h3>
+          <p class="settings-note">Import a previously saved BAJET JSON backup file. <strong>Restoring replaces all current data</strong> — you will be asked to confirm before anything is overwritten.</p>
+          <div class="form-actions">
+            <input type="file" id="import-json-file" accept=".json,application/json" hidden />
+            <button class="btn btn-ghost" id="import-json">Choose Backup File…</button>
+          </div>
+        </div>
+
+        <div class="card settings-danger-card">
+          <h3 class="card-title">Danger Zone</h3>
+          <p class="settings-note">Permanently delete every transaction, budget, savings goal and recurring schedule stored in this browser. This cannot be undone — download a backup first if you need your data.</p>
+          <button class="btn btn-danger" id="clear-all-data">Clear All Data</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Confirmation dialog -->
+  <div class="modal-backdrop hidden" id="confirm-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h3 id="confirm-title">Are you sure?</h3>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Chart.js via CDN. If unavailable, dashboard falls back to text summaries. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+
+  <!-- Scripts (plain scripts, no modules — works from file:// ) -->
+  <script src="js/storage.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/savings.js"></script>
+  <script src="js/recurring.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
